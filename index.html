@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal developer profile card for Santosh Kumar Bisai, Python Backend Developer.">
+  <title>Santosh Kumar Bisai | Developer Profile</title>
+  <script>
+    // Set the saved or system theme before the page paints.
+    try {
+      const savedTheme = localStorage.getItem('profile-theme');
+      document.documentElement.dataset.theme = savedTheme === 'light' || savedTheme === 'dark'
+        ? savedTheme
+        : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch (_) {
+      document.documentElement.dataset.theme = 'light';
+    }
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f1f5f9;
+      --card: #ffffff;
+      --card-border: #dce5ef;
+      --text: #17243a;
+      --muted: #52637a;
+      --soft: #f5f8fc;
+      --badge: #e8f1ff;
+      --badge-text: #174b87;
+      --accent: #245b9f;
+      --action: #245b9f;
+      --action-hover: #19487f;
+      --focus: #1261b7;
+      --avatar-bg: #c9dff9;
+      --avatar-text: #174b87;
+      --shadow: 0 18px 50px rgba(24, 48, 78, .09), 0 2px 8px rgba(24, 48, 78, .04);
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #101924;
+      --card: #192635;
+      --card-border: #35475b;
+      --text: #f1f6fc;
+      --muted: #b5c4d5;
+      --soft: #213246;
+      --badge: #294461;
+      --badge-text: #d8eaff;
+      --accent: #a7cdff;
+      --action: #9ac4fc;
+      --action-hover: #bad8ff;
+      --focus: #b8d8ff;
+      --avatar-bg: #31567e;
+      --avatar-text: #edf6ff;
+      --shadow: 0 18px 50px rgba(0, 0, 0, .22), 0 2px 8px rgba(0, 0, 0, .1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 32px 20px;
+      background: var(--page);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      transition: background-color .25s ease, color .25s ease;
+    }
+
+    .profile-card {
+      width: min(100%, 760px);
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      transition: background-color .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 32px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .eyebrow {
+      margin: 0;
+      color: var(--muted);
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 9px 15px;
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--text);
+      font: inherit;
+      font-size: .875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+    }
+
+    .theme-toggle:hover { background: var(--badge); border-color: var(--accent); }
+    .theme-toggle:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .theme-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .icon-sun { display: none; }
+    :root[data-theme="dark"] .icon-sun { display: block; }
+    :root[data-theme="dark"] .icon-moon { display: none; }
+
+    .card-content {
+      display: grid;
+      grid-template-columns: 174px minmax(0, 1fr);
+      align-items: center;
+      gap: 48px;
+      padding: 50px 52px 54px;
+    }
+
+    .avatar-wrap {
+      display: grid;
+      place-items: center;
+      width: 174px;
+      height: 174px;
+      border-radius: 50%;
+      background: var(--soft);
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 140px;
+      height: 140px;
+      border: 4px solid var(--card);
+      border-radius: 50%;
+      background: var(--avatar-bg);
+      color: var(--avatar-text);
+      font-size: 2.55rem;
+      font-weight: 800;
+      letter-spacing: -.07em;
+      user-select: none;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 4vw, 2.55rem);
+      line-height: 1.14;
+      letter-spacing: -.04em;
+    }
+
+    .role {
+      margin: 0;
+      color: var(--accent);
+      font-size: 1.06rem;
+      font-weight: 700;
+    }
+
+    .summary {
+      max-width: 42ch;
+      margin: 20px 0 24px;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    .skills-title {
+      margin: 0 0 13px;
+      padding-top: 22px;
+      border-top: 1px solid var(--card-border);
+      color: var(--muted);
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .skills { display: flex; flex-wrap: wrap; gap: 9px; margin: 0; padding: 0; list-style: none; }
+    .skills li {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--badge);
+      color: var(--badge-text);
+      font-size: .9rem;
+      font-weight: 650;
+    }
+
+    .projects-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      margin-top: 26px;
+      padding: 10px 20px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--action);
+      color: #ffffff;
+      font: inherit;
+      font-size: .95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color .2s ease, color .2s ease;
+    }
+
+    :root[data-theme="dark"] .projects-button { color: #10243b; }
+    .projects-button:hover { background: var(--action-hover); }
+    .projects-button:focus-visible, .modal-close:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+    .projects-modal {
+      width: min(660px, calc(100% - 28px));
+      max-height: min(780px, calc(100dvh - 32px));
+      padding: 0;
+      overflow: auto;
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      background: var(--card);
+      box-shadow: 0 32px 90px rgba(4, 17, 38, .28);
+      color: var(--text);
+    }
+
+    .projects-modal::backdrop { background: rgba(10, 22, 42, .68); }
+    .modal-inner { padding: 32px; }
+    .modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+    .modal-kicker { margin: 0 0 7px; color: var(--accent); font-size: .875rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+    .modal-header h2 { margin: 0; font-size: clamp(1.65rem, 5vw, 2.1rem); line-height: 1.2; letter-spacing: -.035em; }
+    .modal-intro { margin: 10px 0 25px; color: var(--muted); }
+    .modal-close {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--card-border);
+      border-radius: 50%;
+      background: var(--soft);
+      color: var(--text);
+      cursor: pointer;
+      transition: background-color .2s ease, border-color .2s ease;
+    }
+    .modal-close:hover { background: var(--badge); border-color: var(--accent); }
+    .modal-close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+    .project-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .project {
+      min-width: 0;
+      padding: 23px;
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      background: var(--soft);
+    }
+    .project-mark {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      margin-bottom: 24px;
+      border-radius: 12px;
+      background: var(--badge);
+      color: var(--badge-text);
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+    .project h3 { margin: 0 0 8px; font-size: 1.18rem; letter-spacing: -.025em; }
+    .project p { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.6; }
+    .project-stack { display: flex; flex-wrap: wrap; gap: 6px; margin: 20px 0 0; padding: 0; list-style: none; }
+    .project-stack li { padding: 5px 9px; border-radius: 7px; background: var(--badge); color: var(--badge-text); font-size: .875rem; font-weight: 700; }
+
+    @media (max-width: 700px) {
+      body { padding: 20px 14px; }
+      .profile-card { border-radius: 22px; }
+      .card-header { padding: 16px 22px; }
+      .card-content { grid-template-columns: 1fr; gap: 25px; padding: 34px 30px 40px; }
+      .avatar-wrap { width: 140px; height: 140px; }
+      .avatar { width: 112px; height: 112px; font-size: 2.1rem; border-width: 4px; }
+      .summary { margin: 18px 0 22px; }
+      .modal-inner { padding: 25px 20px; }
+      .project-list { grid-template-columns: 1fr; }
+      .project-mark { margin-bottom: 16px; }
+    }
+
+    @media (max-width: 380px) {
+      .theme-toggle span { display: none; }
+      .theme-toggle { width: 44px; padding: 8px; }
+      .card-content { padding-inline: 22px; }
+      .projects-button { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="profile-card" aria-labelledby="profile-name">
+    <header class="card-header">
+      <p class="eyebrow">Developer profile</p>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        <span id="theme-label">Dark mode</span>
+      </button>
+    </header>
+
+    <div class="card-content">
+      <div class="avatar-wrap">
+        <div class="avatar" role="img" aria-label="Initials avatar for Santosh Kumar Bisai">SK</div>
+      </div>
+      <div class="profile-details">
+        <h1 id="profile-name">Santosh Kumar Bisai</h1>
+        <p class="role">Python Backend Developer</p>
+        <p class="summary">Building modern web applications with a focus on Python backends and clean, useful interfaces.</p>
+        <p class="skills-title">Core skills</p>
+        <ul class="skills" aria-label="Skills">
+          <li>Python</li>
+          <li>FastAPI</li>
+          <li>ReactJs</li>
+        </ul>
+        <button class="projects-button" id="view-projects" type="button" aria-haspopup="dialog" aria-controls="projects-modal">View Projects</button>
+      </div>
+    </div>
+  </main>
+
+  <dialog class="projects-modal" id="projects-modal" aria-labelledby="projects-title" aria-describedby="projects-intro">
+    <div class="modal-inner">
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker">Selected work</p>
+          <h2 id="projects-title">Projects</h2>
+        </div>
+        <button class="modal-close" id="close-projects" type="button" aria-label="Close projects">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+        </button>
+      </div>
+      <p class="modal-intro" id="projects-intro">A look at two applications I have worked on.</p>
+      <div class="project-list">
+        <article class="project">
+          <div class="project-mark" aria-hidden="true">E</div>
+          <h3>ExpenseFlow</h3>
+          <p>An AI-powered expense management application built with a modern backend stack.</p>
+          <ul class="project-stack" aria-label="ExpenseFlow technologies">
+            <li>FastAPI</li><li>PostgreSQL</li><li>Redis</li><li>Gemini</li>
+          </ul>
+        </article>
+        <article class="project">
+          <div class="project-mark" aria-hidden="true">P</div>
+          <h3>Pastebin-lite</h3>
+          <p>A text-sharing application with automatic expiration and limited-view functionality.</p>
+        </article>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const toggle = document.getElementById('theme-toggle');
+    const label = document.getElementById('theme-label');
+    const projectsButton = document.getElementById('view-projects');
+    const projectsModal = document.getElementById('projects-modal');
+    const closeProjects = document.getElementById('close-projects');
+
+    function updateToggle() {
+      const isDark = document.documentElement.dataset.theme === 'dark';
+      toggle.setAttribute('aria-pressed', String(isDark));
+      toggle.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`);
+      label.textContent = isDark ? 'Light mode' : 'Dark mode';
+    }
+
+    toggle.addEventListener('click', () => {
+      const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = nextTheme;
+      try { localStorage.setItem('profile-theme', nextTheme); } catch (_) { /* Theme still works without storage. */ }
+      updateToggle();
+    });
+
+    projectsButton.addEventListener('click', () => projectsModal.showModal());
+    closeProjects.addEventListener('click', () => projectsModal.close());
+    projectsModal.addEventListener('click', (event) => {
+      const bounds = projectsModal.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right ||
+          event.clientY < bounds.top || event.clientY > bounds.bottom) {
+        projectsModal.close();
+      }
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && projectsModal.open) {
+        event.preventDefault();
+        projectsModal.close();
+      }
+    });
+    projectsModal.addEventListener('close', () => projectsButton.focus());
+
+    updateToggle();
+  </script>
+</body>
+</html>
